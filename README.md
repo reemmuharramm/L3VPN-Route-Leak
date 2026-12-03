@@ -216,16 +216,7 @@ Note: `g1` means "group 1" (Customer A's server subnet) and `g2` means "group 2"
 
 ---
 
-## 8. Reproduce it
-
-1. GNS3 with IOS images c7200 for PEs and c3725 for the rest.
-2. Build the topology in `images/01-topology.png` (interface names are in the configs).
-3. Paste each file from [`configs/`](configs/) into the matching router.
-4. Run the tests in section 6 from the CE loopbacks.
-
----
-
-## 9. What I learned
+## 8. What I learned
 
 - RD and RT solve different problems: the RD makes prefixes unique, the RT decides which VRFs import them. A route-target typo breaks routing while the BGP session stays up.
 - An MPLS VPN packet can carry two labels: an outer transport label from LDP and an inner VPN label from BGP. PHP removes the outer one before the last hop.
