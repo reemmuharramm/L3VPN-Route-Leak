@@ -109,7 +109,7 @@ Both servers sit behind SRVR-R, which connects to P on one link (static routing)
 3. P looks up 4.4.4.4 in the VRF ca routing table, finds BGP next hop 1.1.1.1 (PE1), and adds the VPN label.
 4. PE1 removes the label and delivers the packet to CE-A-1.
 
-![Traceroute with label](images/17-traceroute-label.png)
+![Traceroute with label](images/17-server1-traceroute-ca1.png)
 
 ---
 
@@ -156,7 +156,7 @@ interface FastEthernet0/0
 
 **Proof it works:** `show route-map` counters on P after the pings:
 
-![Route-map counters](images/15-route-map-counters.png)
+![Route-map counters](images/15-ca-cb-srvrs-routemap.png)
 
 Sequence 10 matched 43 packets, sequence 20 matched 30. Sequence 20 counted 3420 bytes, and 3420 / 30 = 114 bytes per packet: 100 bytes of ICMP echo reply (the default ping size) plus 14 bytes of Ethernet header, so those are ping replies. Sequence 10 averaged about 111 bytes (4770 / 43) because it also counted smaller traceroute replies.
 
