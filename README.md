@@ -194,7 +194,7 @@ Note: `g1` means "group 1" (Customer A's server subnet) and `g2` means "group 2"
 
 | Test | Expected | Evidence |
 |------|----------|----------|
-| CE-A to 20.1.1.1 | Fail | ![](images/14-verify-isolatoin.png) |
+| CE-A to 20.1.1.1 | Fail | ![](images/14-verify-isolation.png) |
 | CE-B to 10.1.1.1 | Fail | (same screenshot) |
 | PE1 CA table has no CB routes | Confirmed: no 20.1.1.0/24, 6.6.6.6 or 7.7.7.7 | ![](images/08-pe1-ca-routes.png) |
 | PE1 CB table has no CA routes | Confirmed: no CA routes present | ![](images/09-pe1-cb-routes.png) |
