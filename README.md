@@ -186,20 +186,20 @@ Note: `g1` means "group 1" (Customer A's server subnet) and `g2` means "group 2"
 
 | Test | Expected | Evidence |
 |------|----------|----------|
-| CE-A-1 and CE-A-2 to 10.1.1.1 | Success | ![](images/11-ping-ca-to-srvr1.png) |
-| CE-B-1 and CE-B-2 to 20.1.1.1 | Success | ![](images/12-ping-cb-to-srvr2.png) |
-| Site to site (A1-A2, B1-B2) | Success | ![](images/13-ping-site-to-site.png) |
+| CE-A-1 and CE-A-2 to 10.1.1.1 | Success | ![](images/11-srvr1-ping-ca.png) |
+| CE-B-1 and CE-B-2 to 20.1.1.1 | Success | ![](images/12-srvr2-ping-cb.png) |
+| Site to site (A1-A2, B1-B2) | Success | ![](images/13-branches-ping-verify.png) |
 
 ### Isolation
 
 | Test | Expected | Evidence |
 |------|----------|----------|
-| CE-A to 20.1.1.1 | Fail | ![](images/14-isolation-tests.png) |
+| CE-A to 20.1.1.1 | Fail | ![](images/14-verify-isolatoin.png) |
 | CE-B to 10.1.1.1 | Fail | (same screenshot) |
-| PE1 CA table has no CB routes | Confirmed: no 20.1.1.0/24, 6.6.6.6 or 7.7.7.7 | ![](images/08-pe1-vrf-ca-routes.png) |
-| PE1 CB table has no CA routes | Confirmed: no CA routes present | ![](images/09-pe1-vrf-cb-routes.png) |
+| PE1 CA table has no CB routes | Confirmed: no 20.1.1.0/24, 6.6.6.6 or 7.7.7.7 | ![](images/08-pe1-ca-routes.png) |
+| PE1 CB table has no CA routes | Confirmed: no CA routes present | ![](images/09-pe1-cb-routes.png) |
 
-**Why CA fails with `.....` but CB fails with `UUUUU`:** CE-A-1 has no route to 20.1.1.0/24, because the `map45` filter never gave it one, so the ping dies on the CE itself and times out. CE-B-1 has a default route, so the packet reaches PE1, which looks in VRF cb, finds no 10.1.1.0/24, and sends back "destination unreachable" (`U`). Both prove isolation, through different mechanisms (route filtering vs. an empty VRF lookup).
+**Why CA fails with `.....` but CB fails with `UUUUU`:** CE-A-1 has no route to 20.1.1.0/24, because the `map45` filter never gave it one, so the ping dies on the CE itself and times out. CE-B-1 has a default route, so the packet reaches PE1, which looks in VRF cb, finds no 10.1.1.0/24, and sends back "destination unreachable" (`U`). Both prove isolation through different mechanisms (route filtering vs. an empty VRF lookup).
 
 ---
 
