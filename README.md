@@ -178,7 +178,7 @@ Note: `g1` means "group 1" (Customer A's server subnet) and `g2` means "group 2"
 | VRFs and interfaces | `show ip vrf` (PE1) | ![](images/05-pe1-vrf.png) |
 | Customer routes on P, CA | `show ip route vrf ca` | ![](images/06-p-vrf-ca-routes.png) |
 | Customer routes on P, CB | `show ip route vrf cb` | ![](images/07-p-vrf-cb-routes.png) |
-| Label forwarding on P | `show mpls forwarding-table` | ![](images/10-p-mpls-forwarding.png) |
+| Label forwarding on P | `show mpls forwarding-table` | ![](images/10-p-forwarding.png) |
 
 **Why P shows 4 prefixes received from each PE:** each PE advertises 4 VPNv4 prefixes. PE1 sends 192.168.14.0/24 and 4.4.4.4/32 (VRF ca) plus 192.168.16.0/24 and 6.6.6.6/32 (VRF cb). PE2 sends 192.168.35.0/24 and 5.5.5.5/32 (ca) plus 192.168.37.0/24 and 7.7.7.7/32 (cb).
 
