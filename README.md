@@ -99,7 +99,7 @@ Both servers sit behind SRVR-R, which connects to P on one link (static routing)
 
 1. CE-A-1 sends the packet to PE1 (its EIGRP next hop).
 2. PE1 looks it up in the VRF ca routing table, finds P as the BGP next hop (2.2.2.2), and pushes VPN label 18. No outer label is needed because of PHP.
-3. P receives it, looks up label 18 in its forwarding table, removes the label and sends plain IP out F0/0 (see `images/10-p-mpls-forwarding.png`).
+3. P receives it, looks up label 18 in its forwarding table, removes the label and sends plain IP out F0/0 (see `images/10-p-forwarding.png`).
 4. SRVR-R has 10.1.1.0/24 connected and forwards it to SRVR1 (10.1.1.1).
 
 **SRVR1 reply to CE-A-1**
