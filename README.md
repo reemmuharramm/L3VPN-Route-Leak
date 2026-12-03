@@ -186,8 +186,8 @@ Note: `g1` means "group 1" (Customer A's server subnet) and `g2` means "group 2"
 
 | Test | Expected | Evidence |
 |------|----------|----------|
-| CE-A-1 and CE-A-2 to 10.1.1.1 | Success | ![](images/11-srvr1-ping-ca.png) |
-| CE-B-1 and CE-B-2 to 20.1.1.1 | Success | ![](images/12-srvr2-ping-cb.png) |
+| CE-A-1 and CE-A-2 to 10.1.1.1 | Success | ![](images/11-server1-ping-ca.png) |
+| CE-B-1 and CE-B-2 to 20.1.1.1 | Success | ![](images/12-server2-ping-cb.png) |
 | Site to site (A1-A2, B1-B2) | Success | ![](images/13-branches-ping-verify.png) |
 
 ### Isolation
