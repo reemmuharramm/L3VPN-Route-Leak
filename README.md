@@ -10,8 +10,7 @@ A provider-customer MPLS Layer 3 VPN built in GNS3, where each customer reaches 
 5. [Problem and fix](#5-problem-and-fix)
 6. [Verification](#6-verification)
 7. [Known limitations](#7-known-limitations)
-8. [Reproduce it](#8-reproduce-it)
-9. [What I learned](#9-what-i-learned)
+8. [What I learned](#9-what-i-learned)
 
 ---
 
